@@ -58,6 +58,40 @@ const registerPage = document.getElementById('registerPage');
 const studioPage = document.getElementById('studioPage');
 
 // ==============================
+// DARK MODE & LIGHT MODE
+// ==============================
+
+const themeToggle = document.getElementById('themeToggle');
+
+// Mengambil tema yang tersimpan
+function loadTheme() {
+    const savedTheme = localStorage.getItem('theme');
+
+    if (savedTheme === 'dark') {
+        document.body.classList.add('dark-mode');
+        themeToggle.textContent = '☀️';
+    } else {
+        document.body.classList.remove('dark-mode');
+        themeToggle.textContent = '🌙';
+    }
+}
+
+// Mengganti tema ketika tombol diklik
+themeToggle.addEventListener('click', function () {
+    document.body.classList.toggle('dark-mode');
+
+    const isDarkMode = document.body.classList.contains('dark-mode');
+
+    if (isDarkMode) {
+        localStorage.setItem('theme', 'dark');
+        themeToggle.textContent = '☀️';
+    } else {
+        localStorage.setItem('theme', 'light');
+        themeToggle.textContent = '🌙';
+    }
+});
+
+// ==============================
 // PAGE NAVIGATION + ROLE GUARD
 // ==============================
 
@@ -78,7 +112,6 @@ function showPage(pageId) {
 
     document.getElementById(pageId).classList.remove('hidden');
 
-    // Mengatur menu navigasi yang sedang aktif
     const navLinks = {
         homePage: 'homeLink',
         loginPage: 'loginNav',
@@ -353,11 +386,6 @@ async function loadCreatorMedia() {
 }
 
 // ==============================
-// ADD MEDIA
-// ==============================
-
-
-// ==============================
 // ADD & UPDATE MEDIA
 // ==============================
 
@@ -463,7 +491,10 @@ document.getElementById('mediaForm').addEventListener('submit', async event => {
     }
 });
 
-// Tombol Batal Edit
+// ==============================
+// EDIT MEDIA
+// ==============================
+
 document.getElementById('cancelEditBtn').addEventListener('click', cancelEdit);
 
 function editMedia(id) {
@@ -590,6 +621,9 @@ function escapeHTML(value) {
 // ==============================
 
 async function initializeApp() {
+    // Memuat tema sebelum aplikasi ditampilkan
+    loadTheme();
+
     updateNavigation();
 
     if (localStorage.getItem('token')) {

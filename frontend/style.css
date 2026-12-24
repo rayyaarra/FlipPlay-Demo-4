@@ -458,3 +458,116 @@ nav a.active {
     border-color: #a61b1b !important;
     color: white !important;
 }
+.theme-toggle {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 50px;
+    height: 50px;
+    padding: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border: none;
+    border-radius: 50%;
+    background-color: #333;
+    color: white;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+    z-index: 999;
+}
+
+.theme-toggle:hover {
+    transform: scale(1.1);
+}
+
+.theme-toggle:hover {
+    transform: scale(1.1);
+}
+/* ==============================
+   DARK MODE
+================================ */
+
+body.dark-mode {
+    background: #1e1b19;
+    color: #f5eee8;
+}
+
+body.dark-mode h2,
+body.dark-mode h3 {
+    color: #f5eee8;
+}
+
+body.dark-mode #homePage > p,
+body.dark-mode #studioPage > p {
+    color: #c5b8ad;
+}
+
+body.dark-mode form,
+body.dark-mode .media-card {
+    background: #302823;
+    border-color: #514238;
+    color: #f5eee8;
+}
+
+body.dark-mode label {
+    color: #ead8c9;
+}
+
+body.dark-mode input,
+body.dark-mode textarea {
+    background: #40352e;
+    color: white;
+    border-color: #665447;
+}
+
+body.dark-mode input[type="file"] {
+    background: #40352e;
+}
+
+body.dark-mode .media-card p {
+    color: #c5b8ad;
+}
+
+body.dark-mode #loginMessage,
+body.dark-mode #registerMessage,
+body.dark-mode #mediaMessage {
+    color: #e0b18e;
+}
+
+body.dark-mode .theme-toggle {
+    background: #f5eee8;
+    color: #30241f;
+}
+/* HEADER DARK MODE */
+body.dark-mode header {
+    background: #493326;
+    color: #fffaf5;
+    border-bottom: 2px solid #79563f;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.35);
+}
+
+body.dark-mode header h1 {
+    color: #f5dfc9;
+}
+
+body.dark-mode nav a {
+    color: #ead8c9;
+}
+
+body.dark-mode nav a.active,
+body.dark-mode nav button.active {
+    background: #a87550 !important;
+    border-color: #a87550 !important;
+    color: white !important;
+}
+
+body.dark-mode nav a:not(.active):hover,
+body.dark-mode nav button:not(.active):hover {
+    background: #80563d !important;
+    border-color: #80563d !important;
+}
