@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Support\Facades\Storage;
 
 class Media extends Model
 {
@@ -13,6 +14,7 @@ class Media extends Model
         'judul',
         'jenis',
         'genre',
+        'thumbnail',
     ];
 
     public function penggunas(): BelongsToMany

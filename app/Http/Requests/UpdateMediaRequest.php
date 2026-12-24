@@ -11,7 +11,7 @@ class UpdateMediaRequest extends FormRequest
     {
         return true;
     }
-
+// ERROR 422
     public function rules(): array
     {
         $mediaId = $this->route('media')?->id;
@@ -25,6 +25,7 @@ class UpdateMediaRequest extends FormRequest
             ],
             'jenis' => 'required|string|max:255',
             'genre' => 'required|string|max:255',
+            'thumbnail' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ];
     }
 }

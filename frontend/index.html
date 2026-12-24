@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlipPlay - Platform Media</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header dan Navigasi -->
+    <header>
+        <h1>FlipPlay</h1>
+
+        <nav>
+            <a href="#" id="homeLink">Beranda</a>
+            <a href="#" id="studioLink" class="hidden">Creator Studio</a>
+
+            <button type="button" id="loginNav">Login</button>
+            <button type="button" id="registerNav">Register</button>
+            <button type="button" id="logoutBtn" class="hidden">Logout</button>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Halaman Beranda -->
+        <section id="homePage">
+            <h2>Jelajahi Konten FlipPlay</h2>
+            <p>Temukan berbagai konten menarik di FlipPlay.</p>
+
+            <div id="mediaList">
+                <p>Memuat konten...</p>
+            </div>
+        </section>
+
+        <!-- Halaman Login -->
+        <section id="loginPage" class="hidden">
+            <h2>Login</h2>
+
+            <form id="loginForm">
+                <label for="loginEmail">Email</label>
+                <input
+                    type="email"
+                    id="loginEmail"
+                    required
+                >
+
+                <label for="loginPassword">Password</label>
+                <input
+                    type="password"
+                    id="loginPassword"
+                    required
+                >
+
+                <p id="loginMessage"></p>
+
+                <button type="submit" id="loginBtn">
+                    Login
+                </button>
+            </form>
+        </section>
+
+        <!-- Halaman Register -->
+        <section id="registerPage" class="hidden">
+            <h2>Registrasi Akun</h2>
+
+            <form id="registerForm">
+                <label for="registerName">Nama</label>
+                <input
+                    type="text"
+                    id="registerName"
+                    required
+                >
+                <small id="nameError"></small>
+
+                <label for="registerEmail">Email</label>
+                <input
+                    type="email"
+                    id="registerEmail"
+                    required
+                >
+                <small id="emailError"></small>
+
+                <label for="registerPassword">Password</label>
+                <input
+                    type="password"
+                    id="registerPassword"
+                    required
+                >
+                <small id="passwordError"></small>
+
+                <p id="registerMessage"></p>
+
+                <button type="submit" id="registerBtn">
+                    Register
+                </button>
+            </form>
+        </section>
+
+        <!-- Halaman Creator Studio -->
+        <section id="studioPage" class="hidden">
+            <h2>Creator Studio</h2>
+            <p>Kelola konten FlipPlay kamu di sini.</p>
+
+            <form id="mediaForm">
+
+                <label for="mediaTitle">Judul</label>
+                <input
+                    type="text"
+                    id="mediaTitle"
+                >
+                <small id="titleError"></small>
+
+                <label for="mediaType">Jenis</label>
+                <input
+                    type="text"
+                    id="mediaType"
+                >
+                <small id="typeError"></small>
+
+                <label for="mediaGenre">Genre</label>
+                <input
+                    type="text"
+                    id="mediaGenre"
+                >
+                <small id="genreError"></small>
+
+                <label for="mediaThumbnail">Thumbnail</label>
+                <input
+                    type="file"
+                    id="mediaThumbnail"
+                    accept="image/*"
+                >
+                <small id="thumbnailError"></small>
+
+                <p id="mediaMessage"></p>
+
+                <button type="submit" id="mediaSubmitBtn">
+                    Tambahkan Konten
+                </button>
+                <button type="button" id="cancelEditBtn" class="hidden">
+                    Batal
+                </button>
+
+            </form>
+
+            <h3>Daftar Konten Saya</h3>
+            <div id="creatorMediaList"></div>
+        </section>
+
+    </main>
+
+    <!-- JavaScript -->
+    <script src="app.js"></script>
+
+</body>
+</html>

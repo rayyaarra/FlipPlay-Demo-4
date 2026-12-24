@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Pengguna;
 use App\Models\Media;
 
+//CUSTOM CRUD
 class PenggunaController extends Controller
 {
     public function koleksi(Pengguna $pengguna)
